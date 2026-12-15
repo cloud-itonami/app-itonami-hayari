@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hayari
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hayaritrendobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hayari")
+  (:iri-base "https://itonami.cloud/ns/hayari-trend-observatory#")
+
+  (class :hayari-trend-observatory/HayariWork
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/title :hayari-trend-observatory/kindLabel :hayari-trend-observatory/genreLabel :hayari-trend-observatory/domainRollup :hayari-trend-observatory/releaseYear :hayari-trend-observatory/releaseDecade])
+    (:invariant "A work must have a kindLabel and originCountryCode before it can be marked verified.")
+    (:meaning "governs the lifecycle of a tracked work from registration through verification"))
+
+  (class :hayari-trend-observatory/HayariCountry
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/countryCode :hayari-trend-observatory/countryName :hayari-trend-observatory/m49Region :hayari-trend-observatory/m49SubRegion :hayari-trend-observatory/populationEstimate])
+    (:invariant "observationDate must be a valid timestamp and pageviewCount must be non-negative.")
+    (:meaning "defines the temporal boundary of an attention observation"))
+
+  (class :hayari-trend-observatory/HayariAttentionEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/pageviewCount :hayari-trend-observatory/observationDate :hayari-trend-observatory/sourceDataset :hayari-trend-observatory/isTrending])
+    (:invariant "originCountryCode must exist as a valid ISO 3166-1 alpha-2 code in HayariCountry.")
+    (:meaning "maps a work to its country of origin via ISO 3166-1 alpha-2"))
+
+  (class :hayari-trend-observatory/HayariPersonRole
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/personName :hayari-trend-observatory/occupationLabel :hayari-trend-observatory/primaryLanguage])
+    (:invariant "domainRollup on HayariWork must match the domainRollup of its linked HayariKindDefinition.")
+    (:meaning "ensures consistent domain classification across kinds and works"))
+
+  (class :hayari-trend-observatory/HayariKindDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/kindLabel :hayari-trend-observatory/domainRollup :hayari-trend-observatory/sortOrder :hayari-trend-observatory/isActive])
+    (:invariant "A sub-region's parentRegionId must reference an existing HayariRegionDefinition at region level.")
+    (:meaning "enforces the UN M49 region/sub-region tree structure"))
+
+  (class :hayari-trend-observatory/HayariRegionDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:hayari-trend-observatory/DomainGovernedArtifact])
+    (:primary-key :hayari-trend-observatory/entityId)
+    (:required [:hayari-trend-observatory/entityId :hayari-trend-observatory/regionLabel :hayari-trend-observatory/regionLevel :hayari-trend-observatory/parentRegionId :hayari-trend-observatory/sortOrder])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A UN M49 region or sub-region definition from data/m49-regions.edn."))
+
+  (relation :hayari-trend-observatory/workOriginCountry
+    (:from :hayari-trend-observatory/HayariWork)
+    (:to :hayari-trend-observatory/HayariCountry)
+    (:foreign-key :hayari-trend-observatory/entityId))
+
+  (relation :hayari-trend-observatory/workAttentionEvent
+    (:from :hayari-trend-observatory/HayariWork)
+    (:to :hayari-trend-observatory/HayariAttentionEvent)
+    (:foreign-key :hayari-trend-observatory/entityId))
+
+  (relation :hayari-trend-observatory/workPersonRole
+    (:from :hayari-trend-observatory/HayariWork)
+    (:to :hayari-trend-observatory/HayariPersonRole)
+    (:foreign-key :hayari-trend-observatory/entityId))
+
+  (relation :hayari-trend-observatory/workKindDefinition
+    (:from :hayari-trend-observatory/HayariWork)
+    (:to :hayari-trend-observatory/HayariKindDefinition)
+    (:foreign-key :hayari-trend-observatory/entityId))
+
+  (relation :hayari-trend-observatory/countryRegionDefinition
+    (:from :hayari-trend-observatory/HayariCountry)
+    (:to :hayari-trend-observatory/HayariRegionDefinition)
+    (:foreign-key :hayari-trend-observatory/entityId))
+
+  (action :hayari-trend-observatory/register-hayari-work
+    (:target :hayari-trend-observatory/HayariWork)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new work into the observatory with its kind, genre, domain, release year, and origin country."))
+
+  (action :hayari-trend-observatory/record-attention-event
+    (:target :hayari-trend-observatory/HayariAttentionEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a pageview-based attention signal for a work in a specific country at a given observation date."))
+
+  (action :hayari-trend-observatory/update-work-verification
+    (:target :hayari-trend-observatory/HayariWork)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggle the verification status of a work record after cross-referencing source data."))
+
+  (action :hayari-trend-observatory/assign-person-role
+    (:target :hayari-trend-observatory/HayariPersonRole)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a person-role association linking a person's occupation to a work."))
+
+  (action :hayari-trend-observatory/refresh-kind-definitions
+    (:target :hayari-trend-observatory/HayariKindDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups."))
+
+)

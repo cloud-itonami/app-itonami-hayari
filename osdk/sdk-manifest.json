@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hayari-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHayari",
+  "ontologySha256": "ffae186ce16064a74b9d1b4227dbbba57c3cfb12aa6268dd6110cdfb37b60fec",
+  "ontologyMetadataSha256": "39996a41a1500f07e02f066f7e9a0a22bc3c43d8a8e6aa70e0084ba0f34cc8d4",
+  "sdkTreeSha256": "321ce3ed6726ca79b1038d613e7bc681bad90315fd0761991c516a90321ad243",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "11810a9890255e5f88180f44bf9497a42b4f58b21df6baada48e9e7448da496a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "614464c998385318bdc180f4d6777ab1dd7bd8c1d5ecb7f709d6f90288ed545c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "30614909fa96e6b055e9044bc298760a2a8b78aebac70c6b981f2bcf60afe182"
+    },
+    {
+      "path": "sdk/ontology/actions/assignPersonRole.ts",
+      "sha256": "00c7cab8b0b510ea2828b23fb1290ddfa648ad8fc25b0785d2ba61474cba8737"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAttentionEvent.ts",
+      "sha256": "30ab103942bd247efe7673d824273b7d65ebc29497a49b9b3c64ca5775cd4f05"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshKindDefinitions.ts",
+      "sha256": "a9016f9f3702c0607657c559d135f4d893414d6893d01be8c8205a993dcd2e61"
+    },
+    {
+      "path": "sdk/ontology/actions/registerHayariWork.ts",
+      "sha256": "82f3804c596ac580bb3a0bcd568a3036052a72ad45ea60711462b0342454478d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateWorkVerification.ts",
+      "sha256": "60b7fc9829a00fe7ca230d52f997496d565e3361816bc94ab0ac2399fc95bc12"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c1fda0a862ec3e072513722840e73f521539a556122b8587d6a8a1119c9d8aee"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "01fd517b79a86fd72c5dfc51389d2167ac86c450d0ec6d02070e74894d956b4f"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariAttentionEvent.ts",
+      "sha256": "8ea12f70511b6714cdd04187ee806e8d913c1daaaff0caa32c76c41eb99ed694"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariCountry.ts",
+      "sha256": "153ae9e71b891ed49b8c66581db8d025200832870def59505adef93e26c2b7b2"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariKindDefinition.ts",
+      "sha256": "97ad12011e61da2a391f5020980c77e7211c46ee203d17f0ad858ee4b1e58f7c"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariPersonRole.ts",
+      "sha256": "531ff4fea07f688963f16918ccb8bcfeb08ab1deadfc07caad632b062ebd34f5"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariRegionDefinition.ts",
+      "sha256": "0ee98207bcc6727a12618511ef4bf44453755055e77223df093a4258a44154b2"
+    },
+    {
+      "path": "sdk/ontology/objects/HayariWork.ts",
+      "sha256": "b3149a907466201dc1ed5cef5a8506a7d64ae0dd0b172e584dbe30e0fba3d51e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
