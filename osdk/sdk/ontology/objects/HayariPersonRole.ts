@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HayariWork } from './HayariWork.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +16,41 @@ import type {
 
 export namespace HayariPersonRole {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainRollup'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'occupationLabel'
-    | 'personName'
-    | 'primaryLanguage'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roleLabel'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly personRoles: $SingleLinkAccessor<HayariWork>;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainRollup'
+     */
+    readonly domainRollup: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +78,27 @@ export namespace HayariPersonRole {
     /**
      *   property status: active
      *
-     *   display name: 'OccupationLabel'
+     *   display name: 'IsActive'
      */
-    readonly occupationLabel: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly personName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrimaryLanguage'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly primaryLanguage: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoleLabel'
+     */
+    readonly roleLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +141,7 @@ export interface HayariPersonRole extends $ObjectTypeDefinition {
     strictProps: HayariPersonRole.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariPersonRole';
-    description: "A person's professional role associated with a work (actor, seiyū, tarento, etc.).";
+    description: 'A professional role of a person associated with a work, derived from Wikidata P106.';
     displayName: 'Person Role';
     icon: {
       type: 'blueprint';
@@ -132,14 +150,12 @@ export interface HayariPersonRole extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      personRoles: $ObjectMetadata.Link<HayariWork, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -147,9 +163,21 @@ export interface HayariPersonRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainRollup'
+       */
+      domainRollup: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +205,27 @@ export interface HayariPersonRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OccupationLabel'
+       *   display name: 'IsActive'
        */
-      occupationLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonName'
+       *   display name: 'OntologyVerificationState'
        */
-      personName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrimaryLanguage'
+       *   display name: 'RepositoryAnchorId'
        */
-      primaryLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoleLabel'
+       */
+      roleLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

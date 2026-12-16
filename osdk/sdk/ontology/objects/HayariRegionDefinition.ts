@@ -17,15 +17,18 @@ import type {
 
 export namespace HayariRegionDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'parentRegionId'
-    | 'regionLabel'
-    | 'regionLevel'
-    | 'sortOrder'
+    | 'isSubregion'
+    | 'ontologyVerificationState'
+    | 'parentRegionCode'
+    | 'regionCode'
+    | 'regionName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace HayariRegionDefinition {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +76,39 @@ export namespace HayariRegionDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'ParentRegionId'
+     *   display name: 'IsSubregion'
      */
-    readonly parentRegionId: $PropType['string'] | undefined;
+    readonly isSubregion: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionLevel'
+     *   display name: 'ParentRegionCode'
      */
-    readonly regionLevel: $PropType['string'] | undefined;
+    readonly parentRegionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SortOrder'
+     *   display name: 'RegionCode'
      */
-    readonly sortOrder: $PropType['integer'] | undefined;
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionName'
+     */
+    readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface HayariRegionDefinition extends $ObjectTypeDefinition {
     strictProps: HayariRegionDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariRegionDefinition';
-    description: 'A UN M49 region or sub-region definition from data/m49-regions.edn.';
+    description: 'A UN M49 region or sub-region definition used to group countries geographically.';
     displayName: 'Region Definition';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface HayariRegionDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       countriesInRegion: $ObjectMetadata.Link<HayariCountry, false>;
@@ -151,6 +172,12 @@ export interface HayariRegionDefinition extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +211,39 @@ export interface HayariRegionDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParentRegionId'
+       *   display name: 'IsSubregion'
        */
-      parentRegionId: $PropertyDef<'string', 'nullable', 'single'>;
+      isSubregion: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      regionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionLevel'
+       *   display name: 'ParentRegionCode'
        */
-      regionLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      parentRegionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SortOrder'
+       *   display name: 'RegionCode'
        */
-      sortOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionName'
+       */
+      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HayariCountry } from './HayariCountry.js';
-import type { HayariAttentionEvent } from './HayariAttentionEvent.js';
-import type { HayariPersonRole } from './HayariPersonRole.js';
 import type { HayariKindDefinition } from './HayariKindDefinition.js';
+import type { HayariAttentionEvent } from './HayariAttentionEvent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +21,50 @@ import type {
 
 export namespace HayariWork {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dateSourceField'
     | 'domainRollup'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'genreLabel'
     | 'governanceStatus'
-    | 'kindLabel'
-    | 'releaseDecade'
+    | 'ontologyVerificationState'
     | 'releaseYear'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wikidataQid';
 
   export interface Links {
+    readonly attentionEvents: $SingleLinkAccessor<HayariAttentionEvent>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly kindDefinition: HayariKindDefinition.ObjectSet;
     readonly originCountry: HayariCountry.ObjectSet;
-    readonly work: HayariAttentionEvent.ObjectSet;
-    readonly workViaWorkPersonRole: HayariPersonRole.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DateSourceField'
+     */
+    readonly dateSourceField: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +104,21 @@ export namespace HayariWork {
     /**
      *   property status: active
      *
-     *   display name: 'KindLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kindLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseDecade'
-     */
-    readonly releaseDecade: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReleaseYear'
      */
     readonly releaseYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,6 +137,12 @@ export namespace HayariWork {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WikidataQid'
+     */
+    readonly wikidataQid: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -150,7 +173,7 @@ export interface HayariWork extends $ObjectTypeDefinition {
     strictProps: HayariWork.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariWork';
-    description: 'A creative or notable work (anime, film, manga, game, scientific paper, etc.) tracked by the observatory.';
+    description: 'A creative or scholarly work (anime, film, manga, game, scientific paper, etc.) observed in public attention.';
     displayName: 'Work';
     icon: {
       type: 'blueprint';
@@ -159,16 +182,17 @@ export interface HayariWork extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      attentionEvents: $ObjectMetadata.Link<HayariAttentionEvent, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       kindDefinition: $ObjectMetadata.Link<HayariKindDefinition, true>;
       originCountry: $ObjectMetadata.Link<HayariCountry, true>;
-      work: $ObjectMetadata.Link<HayariAttentionEvent, true>;
-      workViaWorkPersonRole: $ObjectMetadata.Link<HayariPersonRole, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +201,21 @@ export interface HayariWork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DateSourceField'
+       */
+      dateSourceField: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +255,21 @@ export interface HayariWork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KindLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      kindLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseDecade'
-       */
-      releaseDecade: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReleaseYear'
        */
       releaseYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,6 +288,12 @@ export interface HayariWork extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WikidataQid'
+       */
+      wikidataQid: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.HayariWork';
     status: 'ACTIVE';

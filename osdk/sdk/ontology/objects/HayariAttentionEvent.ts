@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HayariWork } from './HayariWork.js';
+import type { HayariCountry } from './HayariCountry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,39 @@ import type {
 
 export namespace HayariAttentionEvent {
   export type PropertyKeys =
+    | 'attentionScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTrending'
-    | 'observationDate'
+    | 'isFlagged'
+    | 'observedAt'
+    | 'ontologyVerificationState'
     | 'pageviewCount'
-    | 'sourceDataset'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attentionEvents: $SingleLinkAccessor<HayariWork>;
+    readonly sourceCountry: HayariCountry.ObjectSet;
+    readonly targetWork: HayariWork.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttentionScore'
+     */
+    readonly attentionScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +84,21 @@ export namespace HayariAttentionEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsTrending'
+     *   display name: 'IsFlagged'
      */
-    readonly isTrending: $PropType['boolean'] | undefined;
+    readonly isFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationDate'
+     *   display name: 'ObservedAt'
      */
-    readonly observationDate: $PropType['timestamp'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +108,9 @@ export namespace HayariAttentionEvent {
     /**
      *   property status: active
      *
-     *   display name: 'SourceDataset'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceDataset: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface HayariAttentionEvent extends $ObjectTypeDefinition {
     strictProps: HayariAttentionEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariAttentionEvent';
-    description: 'A measured attention signal for a work in a country at a point in time.';
+    description: "An observed attention signal — a country's public attention directed at a specific work at a point in time.";
     displayName: 'Attention Event';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,31 @@ export interface HayariAttentionEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attentionEvents: $ObjectMetadata.Link<HayariWork, false>;
+      sourceCountry: $ObjectMetadata.Link<HayariCountry, true>;
+      targetWork: $ObjectMetadata.Link<HayariWork, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttentionScore'
+       */
+      attentionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +220,21 @@ export interface HayariAttentionEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTrending'
+       *   display name: 'IsFlagged'
        */
-      isTrending: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationDate'
+       *   display name: 'ObservedAt'
        */
-      observationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +244,9 @@ export interface HayariAttentionEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceDataset'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceDataset: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

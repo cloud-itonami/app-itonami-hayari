@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshKindDefinitions {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,11 +65,17 @@ export namespace refreshKindDefinitions {
       nullable: false;
       type: 'string';
     };
-    sortOrder: {
-      displayName: 'SortOrder';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,12 +89,20 @@ export namespace refreshKindDefinitions {
       nullable: false;
       type: 'string';
     };
+    wikidataQid: {
+      displayName: 'WikidataQid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.
+   * Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly domainRollup: ActionParam.PrimitiveType<'string'>;
@@ -99,17 +119,21 @@ export namespace refreshKindDefinitions {
 
     readonly kindLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly sortOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wikidataQid: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.
+     * Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshKindDefinitions.Params,
@@ -124,12 +148,13 @@ export namespace refreshKindDefinitions {
 }
 
 /**
- * Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.
+ * Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domainRollup
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,14 +163,16 @@ export namespace refreshKindDefinitions {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} kindLabel
- * @param {ActionParam.PrimitiveType<"integer">} sortOrder
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} wikidataQid
  */
 export interface refreshKindDefinitions extends ActionDefinition<refreshKindDefinitions.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshKindDefinitions';
-    description: 'Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.';
+    description: 'Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.';
     displayName: 'Refresh Kind Definitions';
     modifiedEntities: {
       HayariKindDefinition: {

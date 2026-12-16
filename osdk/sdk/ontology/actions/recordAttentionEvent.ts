@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAttentionEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attentionScore: {
+      displayName: 'AttentionScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,23 @@ export namespace recordAttentionEvent {
       nullable: false;
       type: 'string';
     };
-    isTrending: {
-      displayName: 'IsTrending';
+    isFlagged: {
+      displayName: 'IsFlagged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    observationDate: {
-      displayName: 'ObservationDate';
+    observedAt: {
+      displayName: 'ObservedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     pageviewCount: {
       displayName: 'PageviewCount';
@@ -59,10 +77,10 @@ export namespace recordAttentionEvent {
       nullable: false;
       type: 'integer';
     };
-    sourceDataset: {
-      displayName: 'SourceDataset';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +98,13 @@ export namespace recordAttentionEvent {
   };
 
   /**
-   * Record a pageview-based attention signal for a work in a specific country at a given observation date.
+   * Record an observed attention signal linking a country's public attention to a specific work at a point in time.
    */
   export interface Params {
+    readonly attentionScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace recordAttentionEvent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTrending?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly observationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly observedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pageviewCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourceDataset: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace recordAttentionEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a pageview-based attention signal for a work in a specific country at a given observation date.
+     * Record an observed attention signal linking a country's public attention to a specific work at a point in time.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAttentionEvent.Params,
@@ -124,28 +148,31 @@ export namespace recordAttentionEvent {
 }
 
 /**
- * Record a pageview-based attention signal for a work in a specific country at a given observation date.
+ * Record an observed attention signal linking a country's public attention to a specific work at a point in time.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} attentionScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTrending]
- * @param {ActionParam.PrimitiveType<"timestamp">} observationDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFlagged]
+ * @param {ActionParam.PrimitiveType<"timestamp">} observedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} pageviewCount
- * @param {ActionParam.PrimitiveType<"string">} sourceDataset
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAttentionEvent extends ActionDefinition<recordAttentionEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAttentionEvent';
-    description: 'Record a pageview-based attention signal for a work in a specific country at a given observation date.';
+    description: "Record an observed attention signal linking a country's public attention to a specific work at a point in time.";
     displayName: 'Record Attention Event';
     modifiedEntities: {
       HayariAttentionEvent: {

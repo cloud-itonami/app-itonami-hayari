@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-person-role": {
       "apiName": "assign-person-role",
-      "description": "Create or update a person-role association linking a person's occupation to a work.",
+      "description": "Create or update a person role definition derived from Wikidata P106 with its domain roll-up.",
       "displayName": "Assign Person Role",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainRollup": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainRollup",
           "required": true,
           "typeClasses": []
         },
@@ -100,30 +118,39 @@
             }
           }
         },
-        "occupationLabel": {
+        "isActive": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "OccupationLabel",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "personName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PersonName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "primaryLanguage": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrimaryLanguage",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roleLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoleLabel",
           "required": true,
           "typeClasses": []
         },
@@ -151,7 +178,7 @@
     },
     "record-attention-event": {
       "apiName": "record-attention-event",
-      "description": "Record a pageview-based attention signal for a work in a specific country at a given observation date.",
+      "description": "Record an observed attention signal linking a country's public attention to a specific work at a point in time.",
       "displayName": "Record Attention Event",
       "operations": [
         {
@@ -160,6 +187,24 @@
         }
       ],
       "parameters": {
+        "attentionScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AttentionScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -249,22 +294,31 @@
             }
           }
         },
-        "isTrending": {
+        "isFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsTrending",
+          "displayName": "IsFlagged",
           "required": false,
           "typeClasses": []
         },
-        "observationDate": {
+        "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservationDate",
+          "displayName": "ObservedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageviewCount": {
@@ -276,13 +330,13 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceDataset": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceDataset",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -309,7 +363,7 @@
     },
     "refresh-kind-definitions": {
       "apiName": "refresh-kind-definitions",
-      "description": "Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.",
+      "description": "Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.",
       "displayName": "Refresh Kind Definitions",
       "operations": [
         {
@@ -318,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,13 +497,22 @@
           "required": true,
           "typeClasses": []
         },
-        "sortOrder": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SortOrder",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -458,6 +530,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wikidataQid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WikidataQid",
           "required": true,
           "typeClasses": []
         }
@@ -467,7 +548,7 @@
     },
     "register-hayari-work": {
       "apiName": "register-hayari-work",
-      "description": "Register a new work into the observatory with its kind, genre, domain, release year, and origin country.",
+      "description": "Register a new work into the observatory with its Wikidata metadata, release year, genre, and domain roll-up.",
       "displayName": "Register Work",
       "operations": [
         {
@@ -476,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -483,6 +573,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dateSourceField": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DateSourceField",
+          "required": false,
           "typeClasses": []
         },
         "domainRollup": {
@@ -545,7 +644,7 @@
           },
           "description": "",
           "displayName": "GenreLabel",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -583,21 +682,12 @@
             }
           }
         },
-        "kindLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KindLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseDecade": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReleaseDecade",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -607,6 +697,15 @@
           },
           "description": "",
           "displayName": "ReleaseYear",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -634,6 +733,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wikidataQid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WikidataQid",
           "required": true,
           "typeClasses": []
         }
@@ -643,7 +751,7 @@
     },
     "update-work-verification": {
       "apiName": "update-work-verification",
-      "description": "Toggle the verification status of a work record after cross-referencing source data.",
+      "description": "Toggle the verification status of a work record after manual or automated review.",
       "displayName": "Update Work Verification",
       "operations": [
         {
@@ -652,6 +760,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -659,6 +776,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dateSourceField": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DateSourceField",
+          "required": false,
           "typeClasses": []
         },
         "domainRollup": {
@@ -721,7 +847,7 @@
           },
           "description": "",
           "displayName": "GenreLabel",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -759,21 +885,12 @@
             }
           }
         },
-        "kindLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KindLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseDecade": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReleaseDecade",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -783,6 +900,15 @@
           },
           "description": "",
           "displayName": "ReleaseYear",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -810,6 +936,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wikidataQid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WikidataQid",
           "required": true,
           "typeClasses": []
         }
@@ -820,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hayari under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HayariAttentionEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,12 +1066,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "attentionEvents",
-          "cardinality": "ONE",
-          "displayName": "attentionEvents",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HayariWork.work-attention-event.HayariAttentionEvent",
+          "apiName": "targetWork",
+          "cardinality": "MANY",
+          "displayName": "targetWork",
+          "linkTypeRid": "ri.HayariAttentionEvent.attention-event-for-work.HayariWork",
           "objectTypeApiName": "HayariWork",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceCountry",
+          "cardinality": "MANY",
+          "displayName": "sourceCountry",
+          "linkTypeRid": "ri.HayariAttentionEvent.attention-event-from-country.HayariCountry",
+          "objectTypeApiName": "HayariCountry",
           "status": "ACTIVE"
         }
       ],
@@ -952,7 +1086,7 @@
         "aliases": [],
         "apiName": "HayariAttentionEvent",
         "datasources": [],
-        "description": "A measured attention signal for a work in a country at a point in time.",
+        "description": "An observed attention signal — a country's public attention directed at a specific work at a point in time.",
         "displayName": "Attention Event",
         "icon": {
           "color": "#2D72D2",
@@ -962,6 +1096,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attentionScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AttentionScore",
+            "rid": "ri.HayariAttentionEvent.attentionScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariAttentionEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1022,24 +1180,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTrending": {
+          "isFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTrending",
-            "rid": "ri.HayariAttentionEvent.isTrending",
+            "displayName": "IsFlagged",
+            "rid": "ri.HayariAttentionEvent.isFlagged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationDate": {
+          "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservationDate",
-            "rid": "ri.HayariAttentionEvent.observationDate",
+            "displayName": "ObservedAt",
+            "rid": "ri.HayariAttentionEvent.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariAttentionEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1058,12 +1228,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceDataset": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceDataset",
-            "rid": "ri.HayariAttentionEvent.sourceDataset",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariAttentionEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1104,7 +1274,7 @@
     "HayariCountry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,8 +1295,17 @@
           "apiName": "regionDefinition",
           "cardinality": "MANY",
           "displayName": "regionDefinition",
-          "linkTypeRid": "ri.HayariCountry.country-region-definition.HayariRegionDefinition",
+          "linkTypeRid": "ri.HayariCountry.country-region-membership.HayariRegionDefinition",
           "objectTypeApiName": "HayariRegionDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "attentionEventsFromCountry",
+          "cardinality": "ONE",
+          "displayName": "attentionEventsFromCountry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HayariAttentionEvent.attention-event-from-country.HayariCountry",
+          "objectTypeApiName": "HayariAttentionEvent",
           "status": "ACTIVE"
         }
       ],
@@ -1134,7 +1313,7 @@
         "aliases": [],
         "apiName": "HayariCountry",
         "datasources": [],
-        "description": "A country observed by the observatory, mapped to UN M49 regions.",
+        "description": "A country observed in the observatory, identified by ISO 3166-1 alpha-2 code.",
         "displayName": "Country",
         "icon": {
           "color": "#2D72D2",
@@ -1144,12 +1323,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "countryCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CountryCode",
-            "rid": "ri.HayariCountry.countryCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariCountry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1228,6 +1407,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isoAlpha2": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsoAlpha2",
+            "rid": "ri.HayariCountry.isoAlpha2",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isoAlpha3": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsoAlpha3",
+            "rid": "ri.HayariCountry.isoAlpha3",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "m49Region": {
             "dataType": {
               "type": "string"
@@ -1240,24 +1443,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "m49SubRegion": {
+          "m49Subregion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "M49SubRegion",
-            "rid": "ri.HayariCountry.m49SubRegion",
+            "displayName": "M49Subregion",
+            "rid": "ri.HayariCountry.m49Subregion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "populationEstimate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PopulationEstimate",
-            "rid": "ri.HayariCountry.populationEstimate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariCountry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariCountry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1298,7 +1513,7 @@
     "HayariKindDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1307,11 +1522,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "worksOfKind",
+          "apiName": "classifiedWorks",
           "cardinality": "ONE",
-          "displayName": "worksOfKind",
+          "displayName": "classifiedWorks",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HayariWork.work-kind-definition.HayariKindDefinition",
+          "linkTypeRid": "ri.HayariWork.work-kind-classification.HayariKindDefinition",
           "objectTypeApiName": "HayariWork",
           "status": "ACTIVE"
         }
@@ -1320,7 +1535,7 @@
         "aliases": [],
         "apiName": "HayariKindDefinition",
         "datasources": [],
-        "description": "A classification kind from data/kinds.edn used to categorize works.",
+        "description": "A classification of work types derived from Wikidata P31, used to categorize observed works.",
         "displayName": "Kind Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1330,6 +1545,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariKindDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1426,12 +1653,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sortOrder": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SortOrder",
-            "rid": "ri.HayariKindDefinition.sortOrder",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariKindDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariKindDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1461,6 +1700,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wikidataQid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WikidataQid",
+            "rid": "ri.HayariKindDefinition.wikidataQid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HayariKindDefinition",
@@ -1472,29 +1723,19 @@
     "HayariPersonRole": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "personRoles",
-          "cardinality": "ONE",
-          "displayName": "personRoles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HayariWork.work-person-role.HayariPersonRole",
-          "objectTypeApiName": "HayariWork",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "HayariPersonRole",
         "datasources": [],
-        "description": "A person's professional role associated with a work (actor, seiyū, tarento, etc.).",
+        "description": "A professional role of a person associated with a work, derived from Wikidata P106.",
         "displayName": "Person Role",
         "icon": {
           "color": "#2D72D2",
@@ -1504,12 +1745,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariPersonRole.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.HayariPersonRole.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainRollup": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainRollup",
+            "rid": "ri.HayariPersonRole.domainRollup",
             "status": {
               "type": "active"
             },
@@ -1564,36 +1829,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occupationLabel": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "OccupationLabel",
-            "rid": "ri.HayariPersonRole.occupationLabel",
+            "displayName": "IsActive",
+            "rid": "ri.HayariPersonRole.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PersonName",
-            "rid": "ri.HayariPersonRole.personName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariPersonRole.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "primaryLanguage": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrimaryLanguage",
-            "rid": "ri.HayariPersonRole.primaryLanguage",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariPersonRole.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roleLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoleLabel",
+            "rid": "ri.HayariPersonRole.roleLabel",
             "status": {
               "type": "active"
             },
@@ -1634,7 +1911,7 @@
     "HayariRegionDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1647,7 +1924,7 @@
           "cardinality": "ONE",
           "displayName": "countriesInRegion",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HayariCountry.country-region-definition.HayariRegionDefinition",
+          "linkTypeRid": "ri.HayariCountry.country-region-membership.HayariRegionDefinition",
           "objectTypeApiName": "HayariCountry",
           "status": "ACTIVE"
         }
@@ -1656,7 +1933,7 @@
         "aliases": [],
         "apiName": "HayariRegionDefinition",
         "datasources": [],
-        "description": "A UN M49 region or sub-region definition from data/m49-regions.edn.",
+        "description": "A UN M49 region or sub-region definition used to group countries geographically.",
         "displayName": "Region Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1666,6 +1943,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariRegionDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1726,48 +2015,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentRegionId": {
+          "isSubregion": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ParentRegionId",
-            "rid": "ri.HayariRegionDefinition.parentRegionId",
+            "displayName": "IsSubregion",
+            "rid": "ri.HayariRegionDefinition.isSubregion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionLabel",
-            "rid": "ri.HayariRegionDefinition.regionLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariRegionDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionLevel": {
+          "parentRegionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionLevel",
-            "rid": "ri.HayariRegionDefinition.regionLevel",
+            "displayName": "ParentRegionCode",
+            "rid": "ri.HayariRegionDefinition.parentRegionCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sortOrder": {
+          "regionCode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SortOrder",
-            "rid": "ri.HayariRegionDefinition.sortOrder",
+            "displayName": "RegionCode",
+            "rid": "ri.HayariRegionDefinition.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionName",
+            "rid": "ri.HayariRegionDefinition.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariRegionDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1808,7 +2121,7 @@
     "HayariWork": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1825,27 +2138,38 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "work",
+          "apiName": "kindDefinition",
           "cardinality": "MANY",
-          "displayName": "work",
-          "linkTypeRid": "ri.HayariWork.work-attention-event.HayariAttentionEvent",
+          "displayName": "kindDefinition",
+          "linkTypeRid": "ri.HayariWork.work-kind-classification.HayariKindDefinition",
+          "objectTypeApiName": "HayariKindDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "attentionEvents",
+          "cardinality": "ONE",
+          "displayName": "attentionEvents",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HayariAttentionEvent.attention-event-for-work.HayariWork",
           "objectTypeApiName": "HayariAttentionEvent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "workViaWorkPersonRole",
-          "cardinality": "MANY",
-          "displayName": "workViaWorkPersonRole",
-          "linkTypeRid": "ri.HayariWork.work-person-role.HayariPersonRole",
-          "objectTypeApiName": "HayariPersonRole",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hayari-trend-observatory-to-repository-anchor.HayariWork",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "kindDefinition",
-          "cardinality": "MANY",
-          "displayName": "kindDefinition",
-          "linkTypeRid": "ri.HayariWork.work-kind-definition.HayariKindDefinition",
-          "objectTypeApiName": "HayariKindDefinition",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hayari-trend-observatory-to-canonical-parent.HayariWork",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1853,7 +2177,7 @@
         "aliases": [],
         "apiName": "HayariWork",
         "datasources": [],
-        "description": "A creative or notable work (anime, film, manga, game, scientific paper, etc.) tracked by the observatory.",
+        "description": "A creative or scholarly work (anime, film, manga, game, scientific paper, etc.) observed in public attention.",
         "displayName": "Work",
         "icon": {
           "color": "#2D72D2",
@@ -1863,12 +2187,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HayariWork.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.HayariWork.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dateSourceField": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DateSourceField",
+            "rid": "ri.HayariWork.dateSourceField",
             "status": {
               "type": "active"
             },
@@ -1947,24 +2295,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kindLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KindLabel",
-            "rid": "ri.HayariWork.kindLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseDecade": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ReleaseDecade",
-            "rid": "ri.HayariWork.releaseDecade",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HayariWork.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1977,6 +2313,18 @@
             },
             "displayName": "ReleaseYear",
             "rid": "ri.HayariWork.releaseYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HayariWork.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2018,6 +2366,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wikidataQid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WikidataQid",
+            "rid": "ri.HayariWork.wikidataQid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HayariWork",
@@ -2025,54 +2385,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hayariTrendObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hayariTrendObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hayari-trend-observatory-to-repository-anchor.HayariWork",
+          "objectTypeApiName": "HayariWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hayariTrendObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hayariTrendObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hayari-trend-observatory-to-canonical-parent.HayariWork",
+          "objectTypeApiName": "HayariWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHayari",
-    "description": "Ontology for observing which works capture a country's public attention and tracing their origin country, release era, and domain classification.",
+    "description": "Ontology for observing which works a country's public attention is directed toward, and which origin-country and release era those works come from.",
     "displayName": "Hayari Trend Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hayari-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
