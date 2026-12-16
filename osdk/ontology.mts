@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hayari under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objHayariWork = defineObject({
   apiName: "HayariWork",
   displayName: "Work",
   pluralDisplayName: "Works",
-  description: "A creative or notable work (anime, film, manga, game, scientific paper, etc.) tracked by the observatory.",
+  description: "A creative or scholarly work (anime, film, manga, game, scientific paper, etc.) observed in public attention.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    wikidataQid: str(),
     title: str(),
-    kindLabel: str(),
+    releaseYear: int(),
+    dateSourceField: str(),
     genreLabel: str(),
     domainRollup: str(),
-    releaseYear: int(),
-    releaseDecade: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,66 +156,24 @@ export const objHayariCountry = defineObject({
   apiName: "HayariCountry",
   displayName: "Country",
   pluralDisplayName: "Countrys",
-  description: "A country observed by the observatory, mapped to UN M49 regions.",
+  description: "A country observed in the observatory, identified by ISO 3166-1 alpha-2 code.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    countryCode: str(),
+    isoAlpha2: str(),
+    isoAlpha3: str(),
     countryName: str(),
     m49Region: str(),
-    m49SubRegion: str(),
-    populationEstimate: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHayariAttentionEvent = defineObject({
-  apiName: "HayariAttentionEvent",
-  displayName: "Attention Event",
-  pluralDisplayName: "Attention Events",
-  description: "A measured attention signal for a work in a country at a point in time.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    pageviewCount: int(),
-    observationDate: ts(),
-    sourceDataset: str(),
-    isTrending: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHayariPersonRole = defineObject({
-  apiName: "HayariPersonRole",
-  displayName: "Person Role",
-  pluralDisplayName: "Person Roles",
-  description: "A person's professional role associated with a work (actor, seiyū, tarento, etc.).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    personName: str(),
-    occupationLabel: str(),
-    primaryLanguage: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    m49Subregion: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,20 +183,74 @@ export const objHayariKindDefinition = defineObject({
   apiName: "HayariKindDefinition",
   displayName: "Kind Definition",
   pluralDisplayName: "Kind Definitions",
-  description: "A classification kind from data/kinds.edn used to categorize works.",
+  description: "A classification of work types derived from Wikidata P31, used to categorize observed works.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    wikidataQid: str(),
     kindLabel: str(),
     domainRollup: str(),
-    sortOrder: int(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHayariPersonRole = defineObject({
+  apiName: "HayariPersonRole",
+  displayName: "Person Role",
+  pluralDisplayName: "Person Roles",
+  description: "A professional role of a person associated with a work, derived from Wikidata P106.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    roleLabel: str(),
+    domainRollup: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHayariAttentionEvent = defineObject({
+  apiName: "HayariAttentionEvent",
+  displayName: "Attention Event",
+  pluralDisplayName: "Attention Events",
+  description: "An observed attention signal — a country's public attention directed at a specific work at a point in time.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    observedAt: ts(),
+    pageviewCount: int(),
+    attentionScore: dbl(),
+    isFlagged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,20 +260,23 @@ export const objHayariRegionDefinition = defineObject({
   apiName: "HayariRegionDefinition",
   displayName: "Region Definition",
   pluralDisplayName: "Region Definitions",
-  description: "A UN M49 region or sub-region definition from data/m49-regions.edn.",
+  description: "A UN M49 region or sub-region definition used to group countries geographically.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    regionLabel: str(),
-    regionLevel: str(),
-    parentRegionId: str(),
-    sortOrder: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    regionCode: str(),
+    regionName: str(),
+    parentRegionCode: str(),
+    isSubregion: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,54 +305,8 @@ export const linkWorkOriginCountry = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWorkAttentionEvent = defineLink({
-  apiName: "workAttentionEvent",
-  one: {
-    object: objHayariWork,
-    metadata: {
-      apiName: "work",
-      displayName: "work",
-      pluralDisplayName: "work",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHayariAttentionEvent,
-    metadata: {
-      apiName: "attentionEvents",
-      displayName: "attentionEvents",
-      pluralDisplayName: "attentionEvents",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkWorkPersonRole = defineLink({
-  apiName: "workPersonRole",
-  one: {
-    object: objHayariWork,
-    metadata: {
-      apiName: "workViaWorkPersonRole",
-      displayName: "workViaWorkPersonRole",
-      pluralDisplayName: "workViaWorkPersonRole",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHayariPersonRole,
-    metadata: {
-      apiName: "personRoles",
-      displayName: "personRoles",
-      pluralDisplayName: "personRoles",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkWorkKindDefinition = defineLink({
-  apiName: "workKindDefinition",
+export const linkWorkKindClassification = defineLink({
+  apiName: "workKindClassification",
   one: {
     object: objHayariWork,
     metadata: {
@@ -303,17 +319,17 @@ export const linkWorkKindDefinition = defineLink({
   toMany: {
     object: objHayariKindDefinition,
     metadata: {
-      apiName: "worksOfKind",
-      displayName: "worksOfKind",
-      pluralDisplayName: "worksOfKind",
+      apiName: "classifiedWorks",
+      displayName: "classifiedWorks",
+      pluralDisplayName: "classifiedWorks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCountryRegionDefinition = defineLink({
-  apiName: "countryRegionDefinition",
+export const linkCountryRegionMembership = defineLink({
+  apiName: "countryRegionMembership",
   one: {
     object: objHayariCountry,
     metadata: {
@@ -335,17 +351,109 @@ export const linkCountryRegionDefinition = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkAttentionEventForWork = defineLink({
+  apiName: "attentionEventForWork",
+  one: {
+    object: objHayariAttentionEvent,
+    metadata: {
+      apiName: "targetWork",
+      displayName: "targetWork",
+      pluralDisplayName: "targetWork",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHayariWork,
+    metadata: {
+      apiName: "attentionEvents",
+      displayName: "attentionEvents",
+      pluralDisplayName: "attentionEvents",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAttentionEventFromCountry = defineLink({
+  apiName: "attentionEventFromCountry",
+  one: {
+    object: objHayariAttentionEvent,
+    metadata: {
+      apiName: "sourceCountry",
+      displayName: "sourceCountry",
+      pluralDisplayName: "sourceCountry",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHayariCountry,
+    metadata: {
+      apiName: "attentionEventsFromCountry",
+      displayName: "attentionEventsFromCountry",
+      pluralDisplayName: "attentionEventsFromCountry",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hayariTrendObservatoryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hayariTrendObservatoryGovernedRecords",
+      displayName: "hayariTrendObservatoryGovernedRecords",
+      pluralDisplayName: "hayariTrendObservatoryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHayariWork,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hayariTrendObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hayariTrendObservatoryDomainItems",
+      displayName: "hayariTrendObservatoryDomainItems",
+      pluralDisplayName: "hayariTrendObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHayariWork,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterHayariWork = defineCreateObjectAction({
   objectType: objHayariWork,
   apiName: "register-hayari-work",
   displayName: "Register Work",
-  description: "Register a new work into the observatory with its kind, genre, domain, release year, and origin country.",
+  description: "Register a new work into the observatory with its Wikidata metadata, release year, genre, and domain roll-up.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    wikidataQid: reqStr(),
     title: reqStr(),
-    kindLabel: reqStr(),
-    genreLabel: reqStr(),
+    releaseYear: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,13 +466,13 @@ export const actionRecordAttentionEvent = defineCreateObjectAction({
   objectType: objHayariAttentionEvent,
   apiName: "record-attention-event",
   displayName: "Record Attention Event",
-  description: "Record a pageview-based attention signal for a work in a specific country at a given observation date.",
+  description: "Record an observed attention signal linking a country's public attention to a specific work at a point in time.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    observedAt: reqTs(),
     pageviewCount: reqInt(),
-    observationDate: reqTs(),
-    sourceDataset: reqStr(),
+    attentionScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,32 +485,13 @@ export const actionUpdateWorkVerification = defineCreateObjectAction({
   objectType: objHayariWork,
   apiName: "update-work-verification",
   displayName: "Update Work Verification",
-  description: "Toggle the verification status of a work record after cross-referencing source data.",
+  description: "Toggle the verification status of a work record after manual or automated review.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    wikidataQid: reqStr(),
     title: reqStr(),
-    kindLabel: reqStr(),
-    genreLabel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAssignPersonRole = defineCreateObjectAction({
-  objectType: objHayariPersonRole,
-  apiName: "assign-person-role",
-  displayName: "Assign Person Role",
-  description: "Create or update a person-role association linking a person's occupation to a work.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    personName: reqStr(),
-    occupationLabel: reqStr(),
-    primaryLanguage: reqStr(),
+    releaseYear: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,13 +504,32 @@ export const actionRefreshKindDefinitions = defineCreateObjectAction({
   objectType: objHayariKindDefinition,
   apiName: "refresh-kind-definitions",
   displayName: "Refresh Kind Definitions",
-  description: "Synchronize kind definitions from data/kinds.edn, updating labels and domain roll-ups.",
+  description: "Synchronize kind definitions from Wikidata P31, updating labels and domain roll-ups.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    wikidataQid: reqStr(),
     kindLabel: reqStr(),
     domainRollup: reqStr(),
-    sortOrder: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAssignPersonRole = defineCreateObjectAction({
+  objectType: objHayariPersonRole,
+  apiName: "assign-person-role",
+  displayName: "Assign Person Role",
+  description: "Create or update a person role definition derived from Wikidata P106 with its domain roll-up.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    roleLabel: reqStr(),
+    domainRollup: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

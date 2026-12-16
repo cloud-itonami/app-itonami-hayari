@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignPersonRole {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    domainRollup: {
+      displayName: 'DomainRollup';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,20 +53,26 @@ export namespace assignPersonRole {
       nullable: false;
       type: 'string';
     };
-    occupationLabel: {
-      displayName: 'OccupationLabel';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
-    personName: {
-      displayName: 'PersonName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    primaryLanguage: {
-      displayName: 'PrimaryLanguage';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roleLabel: {
+      displayName: 'RoleLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,10 +92,14 @@ export namespace assignPersonRole {
   };
 
   /**
-   * Create or update a person-role association linking a person's occupation to a work.
+   * Create or update a person role definition derived from Wikidata P106 with its domain roll-up.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly domainRollup: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -87,11 +109,13 @@ export namespace assignPersonRole {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly occupationLabel: ActionParam.PrimitiveType<'string'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly personName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly primaryLanguage: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roleLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace assignPersonRole {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a person-role association linking a person's occupation to a work.
+     * Create or update a person role definition derived from Wikidata P106 with its domain roll-up.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignPersonRole.Params,
@@ -116,27 +140,30 @@ export namespace assignPersonRole {
 }
 
 /**
- * Create or update a person-role association linking a person's occupation to a work.
+ * Create or update a person role definition derived from Wikidata P106 with its domain roll-up.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainRollup
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} occupationLabel
- * @param {ActionParam.PrimitiveType<"string">} personName
- * @param {ActionParam.PrimitiveType<"string">} primaryLanguage
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roleLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignPersonRole extends ActionDefinition<assignPersonRole.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignPersonRole';
-    description: "Create or update a person-role association linking a person's occupation to a work.";
+    description: 'Create or update a person role definition derived from Wikidata P106 with its domain roll-up.';
     displayName: 'Assign Person Role';
     modifiedEntities: {
       HayariPersonRole: {

@@ -17,6 +17,7 @@ import type {
 
 export namespace HayariKindDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainRollup'
     | 'egressPermitted'
@@ -25,15 +26,23 @@ export namespace HayariKindDefinition {
     | 'governanceStatus'
     | 'isActive'
     | 'kindLabel'
-    | 'sortOrder'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wikidataQid';
 
   export interface Links {
-    readonly worksOfKind: $SingleLinkAccessor<HayariWork>;
+    readonly classifiedWorks: $SingleLinkAccessor<HayariWork>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,15 @@ export namespace HayariKindDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'SortOrder'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sortOrder: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace HayariKindDefinition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WikidataQid'
+     */
+    readonly wikidataQid: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface HayariKindDefinition extends $ObjectTypeDefinition {
     strictProps: HayariKindDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariKindDefinition';
-    description: 'A classification kind from data/kinds.edn used to categorize works.';
+    description: 'A classification of work types derived from Wikidata P31, used to categorize observed works.';
     displayName: 'Kind Definition';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface HayariKindDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      worksOfKind: $ObjectMetadata.Link<HayariWork, false>;
+      classifiedWorks: $ObjectMetadata.Link<HayariWork, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,15 @@ export interface HayariKindDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SortOrder'
+       *   display name: 'OntologyVerificationState'
        */
-      sortOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface HayariKindDefinition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WikidataQid'
+       */
+      wikidataQid: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.HayariKindDefinition';
     status: 'ACTIVE';

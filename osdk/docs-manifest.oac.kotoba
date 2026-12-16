@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-hayari
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.hayaritrendobservatory.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-hayari")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 11667)
+    (:md/sha256 "07177bb616accf2489503d4b1039f508e23f6905dc66e9c398d89ae65848ef57"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 21529)
+    (:md/sha256 "58ee57c35cbbc8ebcc47ac723b11b20a95cb0f2b07e933543dcce387035a21e0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "deploy/README.md")
+    (:md/role :readme)
+    (:md/bytes 4604)
+    (:md/sha256 "8352d747734b837407bb02be296d86b9025b2e82f815b96a3a92ea497eb07763"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10962)
+    (:md/sha256 "bb0dffd0c4888a278d38bac20e9f6136f810c1d408a10453b7d064c13052e467"))
+
+)

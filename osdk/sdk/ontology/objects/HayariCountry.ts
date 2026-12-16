@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HayariWork } from './HayariWork.js';
 import type { HayariRegionDefinition } from './HayariRegionDefinition.js';
+import type { HayariAttentionEvent } from './HayariAttentionEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,24 @@ import type {
 
 export namespace HayariCountry {
   export type PropertyKeys =
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'countryName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isoAlpha2'
+    | 'isoAlpha3'
     | 'm49Region'
-    | 'm49SubRegion'
-    | 'populationEstimate'
+    | 'm49Subregion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly attentionEventsFromCountry: $SingleLinkAccessor<HayariAttentionEvent>;
     readonly regionDefinition: HayariRegionDefinition.ObjectSet;
     readonly worksFromCountry: $SingleLinkAccessor<HayariWork>;
   }
@@ -40,9 +45,9 @@ export namespace HayariCountry {
     /**
      *   property status: active
      *
-     *   display name: 'CountryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +87,39 @@ export namespace HayariCountry {
     /**
      *   property status: active
      *
+     *   display name: 'IsoAlpha2'
+     */
+    readonly isoAlpha2: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsoAlpha3'
+     */
+    readonly isoAlpha3: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'M49Region'
      */
     readonly m49Region: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'M49SubRegion'
+     *   display name: 'M49Subregion'
      */
-    readonly m49SubRegion: $PropType['string'] | undefined;
+    readonly m49Subregion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationEstimate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly populationEstimate: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface HayariCountry extends $ObjectTypeDefinition {
     strictProps: HayariCountry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HayariCountry';
-    description: 'A country observed by the observatory, mapped to UN M49 regions.';
+    description: 'A country observed in the observatory, identified by ISO 3166-1 alpha-2 code.';
     displayName: 'Country';
     icon: {
       type: 'blueprint';
@@ -148,12 +171,13 @@ export interface HayariCountry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      attentionEventsFromCountry: $ObjectMetadata.Link<HayariAttentionEvent, false>;
       regionDefinition: $ObjectMetadata.Link<HayariRegionDefinition, true>;
       worksFromCountry: $ObjectMetadata.Link<HayariWork, false>;
     };
@@ -164,9 +188,9 @@ export interface HayariCountry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CountryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +230,39 @@ export interface HayariCountry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsoAlpha2'
+       */
+      isoAlpha2: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsoAlpha3'
+       */
+      isoAlpha3: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'M49Region'
        */
       m49Region: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'M49SubRegion'
+       *   display name: 'M49Subregion'
        */
-      m49SubRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      m49Subregion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationEstimate'
+       *   display name: 'OntologyVerificationState'
        */
-      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

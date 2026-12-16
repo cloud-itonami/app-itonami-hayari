@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.hayaritrendobservatory" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiHayari" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Hayari Trend Observatory" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for observing which works capture a country's public attention and tracing their origin country, release era, and domain classification." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for observing which works a country's public attention is directed toward, and which origin-country and release era those works come from." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "hayariTrendObservatoryToRepositoryAnchor",
+    "fromObject": "HayariWork",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "hayariTrendObservatoryToCanonicalParent",
+    "fromObject": "HayariWork",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 4 as const;
 export const SDK_PACKAGE_NAME = "@itonami/hayari-trend-observatory-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -19,9 +41,9 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "HayariWork": "entityId",
   "HayariCountry": "entityId",
-  "HayariAttentionEvent": "entityId",
-  "HayariPersonRole": "entityId",
   "HayariKindDefinition": "entityId",
+  "HayariPersonRole": "entityId",
+  "HayariAttentionEvent": "entityId",
   "HayariRegionDefinition": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "HayariWork",
     "primaryKey": "entityId"
   },
-  "assign-person-role": {
-    "objectType": "HayariPersonRole",
-    "primaryKey": "entityId"
-  },
   "refresh-kind-definitions": {
     "objectType": "HayariKindDefinition",
+    "primaryKey": "entityId"
+  },
+  "assign-person-role": {
+    "objectType": "HayariPersonRole",
     "primaryKey": "entityId"
   }
 } as const;
